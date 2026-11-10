@@ -1,0 +1,50 @@
+## Autenticación (JWT)
+1. `POST /api/auth/login` → devuelve la sesión con el `token`.
+2. El token se guarda en `localStorage` (`mastertech_token`).
+3. Cada petición a Spring y al bot envía `Authorization: Bearer <token>`.
+4. Spring responde 401 con token guardado → se cierra la sesión. Un 401 del **bot** no cierra la sesión (puede ser un secreto mal configurado).
+
+## Backend Spring Boot (`VITE_API_URL`)
+| Área | Endpoints |
+|---|---|
+| Auth | `POST /api/auth/login`, `POST /api/auth/registro`, `GET /api/auth/me` |
+| Catálogo | `GET /api/v1/productos`, `GET /api/v1/productos/{id}`, `GET /api/v1/categorias` |
+| Admin | CRUD `/api/v1/productos`, `/api/v1/categorias`, imágenes, `/api/v1/usuarios`, `GET /api/v1/ventas` |
+| Cliente | `GET/PUT /api/v1/me`, `PUT /api/v1/me/password`, `GET /api/v1/me/pedidos` |
+| Pago | `POST /api/v1/pedidos/checkout`, `POST /api/v1/pedidos/confirmar` |
+
+El backend necesita `FRONTEND_URL` = URL del front (CORS y redirecciones de Stripe).
+
+## Asistente IA (`VITE_BOT_URL`)
+El bot es un **servicio compartido en otro repositorio** (FastAPI + Gemini) que atiende a dos proyectos, `mastertech` y `citas`. Cada proyecto tiene sus sub rutas, así que `VITE_BOT_URL` debe incluir el prefijo: `https://bot-asitente.onrender.com/mastertech`.
+
+| Método | Ruta (sobre `VITE_BOT_URL`) | Uso |
+|---|---|---|
+| `GET` | `/history` | Repinta la última conversación al abrir el chat |
+| `POST` | `/chat` | Envía un mensaje (`message`, `conversation_id`, `new`) |
+| `DELETE` | `/me/data` | Borra historial y preferencias del cliente |
+
+Ejemplo completo: `POST https://bot-asitente.onrender.com/mastertech/chat`.
+Comprobación general (sin prefijo): `GET https://bot-asitente.onrender.com/health` → `{"status":"ok","projects":["mastertech","citas"]}`.
+
+**Requisitos en el bot (Render):**
+- Mismo secreto JWT que el `JWT_SECRET` de Spring (mín. 32 caracteres)
+- CORS con `https://herramientas01.onrender.com` (y `http://localhost:5173` para pruebas locales)
+- El proyecto `mastertech` apuntando a `https://temporal-l5hx.onrender.com`
+
+**Notas:**
+- El chat requiere sesión. Sin sesión muestra "Inicia sesión para chatear".
+- Render gratuito duerme el servicio: la primera respuesta puede tardar ~1 min. El front espera hasta 65 s.
+- Errores mostrados al usuario: 401 (sesión), 429 (demasiado rápido), 0 (sin conexión).
+
+## Respaldo entre servidores
+`VITE_API_URL` y `VITE_BOT_URL` aceptan varias URLs separadas por coma. `src/api/client.ts` prueba en orden y salta a la siguiente solo si no hay respuesta o el servidor devuelve 502/503/504. Ver [[Configuración y ejecución local]].
+
+## Problemas frecuentes
+| Síntoma | Causa probable |
+|---|---|
+| Error CORS en consola | Falta el origen del front en `BOT_CORS_ORIGINS` o `FRONTEND_URL` |
+| "No pude validar tu sesión con el asistente" | `BOT_JWT_SECRET` distinto de `JWT_SECRET` |
+| "No pude comunicarme con el asistente" | Bot dormido o caído; revisar `/health` |
+| 404 en `/chat` o `/history` (CORS bloqueado en el navegador) | Falta el prefijo del proyecto: `VITE_BOT_URL` debe terminar en `/mastertech` |
+| El front local llama a localhost en producción | Faltan `VITE_API_URL` / `VITE_BOT_URL` en Render (o no se volvió a desplegar tras definirlas) |

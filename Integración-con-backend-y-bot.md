@@ -30,7 +30,7 @@ Comprobación general (sin prefijo): `GET https://bot-asitente.onrender.com/heal
 **Requisitos en el bot (Render):**
 - Mismo secreto JWT que el `JWT_SECRET` de Spring (mín. 32 caracteres)
 - CORS con `https://herramientas01.onrender.com` (y `http://localhost:5173` para pruebas locales)
-- El proyecto `mastertech` apuntando a `https://temporal-l5hx.onrender.com`
+- El proyecto `mastertech` apuntando a `https://master-tech-backend.onrender.com`
 
 **Notas:**
 - El chat requiere sesión. Sin sesión muestra "Inicia sesión para chatear".

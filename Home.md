@@ -8,7 +8,7 @@ Tienda en línea de tecnología con panel de administración y asistente con IA.
 | Servicio | Local | Producción |
 |---|---|---|
 | Frontend | http://localhost:5173 | https://herramientas01.onrender.com |
-| Backend Spring Boot | http://localhost:8089 | https://temporal-l5hx.onrender.com |
+| Backend Spring Boot | http://localhost:8089 | https://master-tech-backend.onrender.com |
 | Asistente IA (servicio compartido, repo aparte) | http://localhost:8090/mastertech | https://bot-asitente.onrender.com/mastertech |
 
 ## Índice

@@ -13,7 +13,7 @@ npm run dev        # http://localhost:5173
 ## Variables (`.env`)
 | Variable | Local | Render |
 |---|---|---|
-| `VITE_API_URL` | `http://localhost:8089` | `https://temporal-l5hx.onrender.com` |
+| `VITE_API_URL` | `http://localhost:8089` | `https://master-tech-backend.onrender.com` |
 | `VITE_BOT_URL` | `http://localhost:8090/mastertech` | `https://bot-asitente.onrender.com/mastertech` |
 
 ## Respaldo automático local ↔ Render
@@ -21,7 +21,7 @@ El bot atiende a dos proyectos (`mastertech` y `citas`) y cada uno tiene sus sub
 
 Cada variable acepta varias URLs separadas por coma, en orden de preferencia:
 ```
-VITE_API_URL=http://localhost:8089,https://temporal-l5hx.onrender.com
+VITE_API_URL=http://localhost:8089,https://master-tech-backend.onrender.com
 VITE_BOT_URL=http://localhost:8090/mastertech,https://bot-asitente.onrender.com/mastertech
 ```
 - Se usa la primera que responda; si no hay conexión o responde 502/503/504, se prueba la siguiente (y se recuerda la que funcionó).

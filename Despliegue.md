@@ -1,3 +1,5 @@
+# Despliegue (Render)
+
 ## Frontend — Static Site
 - **Build command:** `npm install && npm run build`
 - **Publish directory:** `dist`
@@ -14,7 +16,7 @@ https://bot-asitente.onrender.com — vive en **su propio repositorio** y atiend
 Lo que el bot necesita para funcionar con este front:
 - El mismo secreto JWT que el `JWT_SECRET` de Spring.
 - CORS con `https://herramientas01.onrender.com` (y `http://localhost:5173` para pruebas locales).
-- El proyecto `mastertech` apuntando al backend `https://master-tech-backend.onrender.com`.
+- El proyecto `mastertech` apuntando al backend `https://temporal-l5hx.onrender.com`.
 
 ## Verificación tras desplegar
 1. `https://bot-asitente.onrender.com/health` responde `{"status":"ok","projects":["mastertech","citas"]}`.

@@ -1,5 +1,3 @@
-# Integración con backend y bot
-
 ## Autenticación (JWT)
 1. `POST /api/auth/login` → devuelve la sesión con el `token`.
 2. El token se guarda en `localStorage` (`mastertech_token`).

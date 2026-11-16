@@ -12,7 +12,10 @@
 | `/admin/productos` | CRUD de productos e imágenes | ADMIN |
 | `/admin/categorias` | CRUD de categorías e imágenes | ADMIN |
 | `/admin/ventas` | Consulta de ventas | ADMIN |
-| `/admin/dashboard` | Gráficos (Chart.js) | ADMIN |
-| `/admin/usuarios` | Usuarios y cambio de rol | ADMIN |
+| `/admin/dashboard` | Indicadores y gráficos de ventas (Chart.js): tendencias, productos vendidos, ingreso diario, ingreso promedio y concentración de ingresos | ADMIN |
+| `/admin/usuarios` | Usuarios y cambio de rol (Cliente, Despachador, Administrador) | ADMIN |
+| `/despacho/pedidos` | Seguimiento y cambio de estado de pedidos | DESPACHADOR o ADMIN |
 
-Cualquier ruta desconocida redirige a `/`.
+`/admin` redirige a `/admin/productos` y `/despacho` a `/despacho/pedidos`. Cualquier ruta desconocida, o una ruta a la que el rol no tiene acceso, redirige a `/`.
+
+Ver también [[Roles y permisos]].

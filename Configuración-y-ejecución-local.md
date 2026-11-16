@@ -1,3 +1,5 @@
+# Configuración y ejecución local
+
 ## Requisitos
 Node.js 20+ y npm. Backend y bot en marcha (locales o los de Render).
 

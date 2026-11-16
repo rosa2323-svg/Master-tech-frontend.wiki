@@ -1,3 +1,5 @@
+# Integración con backend y bot
+
 ## Autenticación (JWT)
 1. `POST /api/auth/login` → devuelve la sesión con el `token`.
 2. El token se guarda en `localStorage` (`mastertech_token`).
@@ -9,7 +11,9 @@
 |---|---|
 | Auth | `POST /api/auth/login`, `POST /api/auth/registro`, `GET /api/auth/me` |
 | Catálogo | `GET /api/v1/productos`, `GET /api/v1/productos/{id}`, `GET /api/v1/categorias` |
-| Admin | CRUD `/api/v1/productos`, `/api/v1/categorias`, imágenes, `/api/v1/usuarios`, `GET /api/v1/ventas` |
+| Admin | CRUD `/api/v1/productos`, `/api/v1/categorias`, imágenes (`/{id}/imagen`), `/api/v1/usuarios` (incluye `PATCH` para cambiar el rol), `GET /api/v1/ventas` |
+| Dashboard (ADMIN) | `GET /api/v1/dashboard/tendencias`, `/productos-vendidos`, `/ingreso-diario`, `/ingreso-promedio`, `/concentracion-ingresos` (con rango `desde` / `hasta`) |
+| Despacho (DESPACHADOR o ADMIN) | `GET /api/v1/despacho/pedidos`, `PATCH /api/v1/despacho/pedidos/{id}/estado` |
 | Cliente | `GET/PUT /api/v1/me`, `PUT /api/v1/me/password`, `GET /api/v1/me/pedidos` |
 | Pago | `POST /api/v1/pedidos/checkout`, `POST /api/v1/pedidos/confirmar` |
 

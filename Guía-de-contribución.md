@@ -1,5 +1,3 @@
-# Guía de contribución
-
 ## Flujo
 1. Toma o crea un **issue** y muévelo a *In progress* en el tablero de GitHub Projects.
 2. Crea la rama desde `develop`: `feature/<nombre>-pr<N>-<tema>` (ej. `feature/jheins-pr1-seguridad-jwt`). Para errores usa `bugfix/` y para urgencias `hotfix/`.

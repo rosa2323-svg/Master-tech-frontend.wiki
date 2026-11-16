@@ -1,5 +1,3 @@
-# Arquitectura
-
 ## Estructura de carpetas
 ```
 src/

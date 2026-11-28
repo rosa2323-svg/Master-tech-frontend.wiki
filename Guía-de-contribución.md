@@ -9,10 +9,14 @@
 Columnas: Backlog → Ready → In progress → In review → Done. Solo issues en el tablero; los PRs se enlazan con `Closes #N`.
 
 ## Antes de pedir revisión
-- `npm run build` sin errores
+- `npm run build` sin errores (incluye `tsc -b`: los errores de tipos rompen el build)
+- `npm test` en verde
 - Probado en escritorio y móvil
 - Sin errores en consola
 - Sin secretos en el código
+
+## Integración continua
+El workflow `.github/workflows/frontend-ci.yml` corre en cada PR y push a `develop` y `main`: Node 22, `npm ci`, `npm run build` y `npm test`. Un PR con el CI en rojo no se fusiona.
 
 ## Ramas y versiones
 - `main`: versión estable publicada.
